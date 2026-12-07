@@ -371,8 +371,7 @@ const Surface = ({ disabled }) => {
     clone({
       categories: state.categories,
       argumentsList: state.argumentsList,
-    }),
-  );
+    }),);
 
   /**
    * @param {import('@dnd-kit/core').DragEndEvent} dragResult
@@ -396,8 +395,7 @@ const Surface = ({ disabled }) => {
           payload: {
             argumentId: parseInt(activeArgumentIdStr, 10),
             from: state.categories.find((category) =>
-              category.connectedArguments.includes(parseInt(activeArgumentIdStr, 10))
-            ),
+              category.connectedArguments.includes(parseInt(activeArgumentIdStr, 10))),
             to: state.categories.find((category) => category.isArgumentDefaultList),
             position: 0,
           },
@@ -415,12 +413,10 @@ const Surface = ({ disabled }) => {
       const argument1Id = parseInt(activeArgumentIdStr, 10);
       const argument2Id = parseInt(collidedItemIdStr, 10);
       const parentCategory1 = state.categories.find((category) =>
-        category.connectedArguments.includes(argument1Id),
-      );
+        category.connectedArguments.includes(argument1Id),);
 
       const parentCategory2 = state.categories.find((category) =>
-        category.connectedArguments.includes(argument2Id),
-      );
+        category.connectedArguments.includes(argument2Id),);
 
       if (!parentCategory1) {
         // Could not find argument1's parent category. Something has probably gone horribly wrong.
@@ -463,8 +459,7 @@ const Surface = ({ disabled }) => {
       const categoryId = collidedItemIdStr && parseInt(collidedItemIdStr, 10);
 
       const from = state.categories.find(({ connectedArguments }) =>
-        connectedArguments.includes(argumentId),
-      );
+        connectedArguments.includes(argumentId),);
 
       const to = state.categories.find(
         (category) => category.id === categoryId,
@@ -491,8 +486,7 @@ const Surface = ({ disabled }) => {
    */
   const startMoving = (argumentId, newCategory) => {
     const previousCategory = state.categories.find((category) =>
-      category.connectedArguments.includes(argumentId),
-    );
+      category.connectedArguments.includes(argumentId),);
 
     if (!previousCategory) {
       return;
@@ -584,8 +578,7 @@ const Surface = ({ disabled }) => {
           argument: argument.argumentText,
         })}
         index={state.categories.find((category) =>
-          category.connectedArguments.includes(argument.id ?? -1),
-        )?.connectedArguments.findIndex((id) => id === argument.id) ?? 0}
+          category.connectedArguments.includes(argument.id ?? -1),)?.connectedArguments.findIndex((id) => id === argument.id) ?? 0}
         renderChildren={(isDragging) => (
           <Argument
             actions={getDynamicActions(argument)}
@@ -732,8 +725,7 @@ const Surface = ({ disabled }) => {
                 <>
                   {category.connectedArguments
                     .map((argId) =>
-                      state.argumentsList.find((el) => el.id === argId)
-                    )
+                      state.argumentsList.find((el) => el.id === argId))
                     .map((argument) => {
                       const id = getDnDId(argument);
                       const element = getElementAndArgument(argument, id);
